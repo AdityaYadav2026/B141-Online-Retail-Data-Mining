@@ -6,6 +6,8 @@ EXPECTED_COLUMNS = [
     "InvoiceDate", "UnitPrice", "CustomerID", "Country"
 ]
 
+
+
 def load_retail_data(file_path: str | Path) -> pd.DataFrame:
     """Load the original Online Retail CSV and validate its required columns."""
     path = Path(file_path)

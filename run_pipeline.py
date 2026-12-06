@@ -19,6 +19,8 @@ def main():
     raw = load_retail_data(args.data)
     print(f"Loaded {len(raw):,} rows and {len(raw.columns)} columns.")
 
+
+
     
 
 if __name__ == "__main__":
