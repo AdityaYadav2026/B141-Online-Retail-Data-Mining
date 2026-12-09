@@ -19,7 +19,13 @@ def main():
     raw = load_retail_data(args.data)
     print(f"Loaded {len(raw):,} rows and {len(raw.columns)} columns.")
 
+    print("[2/6] Cleaning and preparing data...")
+    prepared = prepare_data(raw, str(output))
+    print(prepared["quality"].to_string(index=False))
 
+    print("[3/6] Exploratory data analysis...")
+    run_eda(prepared["sales"], str(output))
+    print("EDA tables and figures saved.")
 
     
 
