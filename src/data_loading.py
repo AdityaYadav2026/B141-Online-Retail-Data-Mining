@@ -16,6 +16,7 @@ def load_retail_data(file_path: str | Path) -> pd.DataFrame:
             f"Dataset not found: {path}. Put OnlineRetail.csv inside the dataset folder."
         )
 
+
     # The source file commonly uses Latin-1 encoding.
     try:
         df = pd.read_csv(path, encoding="ISO-8859-1")

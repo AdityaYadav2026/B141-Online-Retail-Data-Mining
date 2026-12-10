@@ -10,7 +10,6 @@ NON_MERCHANDISE_PATTERN = (
     r"amazon fee|adjustment|check|fee|samples?)\b"
 )
 
-
 def run_eda(sales: pd.DataFrame, output_dir: str) -> dict:
     """Create EDA tables and corrected revenue, country and merchandise charts."""
 

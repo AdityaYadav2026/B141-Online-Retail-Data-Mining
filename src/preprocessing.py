@@ -40,7 +40,7 @@ def prepare_data(raw: pd.DataFrame, output_dir: str) -> dict:
 
     rows_after_required_fields = len(df)
 
-    # Remove exact duplicate records.
+    # Remove exact duplicate records
     duplicate_count = int(df.duplicated().sum())
     df = df.drop_duplicates().copy()
 

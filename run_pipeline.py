@@ -27,7 +27,10 @@ def main():
     run_eda(prepared["sales"], str(output))
     print("EDA tables and figures saved.")
 
-    
+    print("[4/6] RFM and K-Means customer segmentation...")
+    rfm, metrics, profiles, best_k = build_rfm(
+        prepared["customer_sales"], str(output)
+    )
 
 if __name__ == "__main__":
     main()
