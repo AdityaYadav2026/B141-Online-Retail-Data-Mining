@@ -32,5 +32,30 @@ def main():
         prepared["customer_sales"], str(output)
     )
 
+
+    print("[5/6] Apriori association mining...")
+    basket, itemsets, rules = mine_associations(
+        prepared["sales"],
+        str(output),
+        country="United Kingdom",
+        min_support=args.support,
+        max_items=args.max_items
+    )
+    print(f"Frequent itemsets: {len(itemsets):,}; association rules: {len(rules):,}")
+    
+    print("[6/6] Saving pipeline summary...")
+    summary = save_run_summary(
+        raw_rows=len(raw),
+        cleaned_rows=len(prepared["audit"]),
+        sales_rows=len(prepared["sales"]),
+        customer_rows=len(prepared["customer_sales"]),
+        best_k=best_k,
+        kmeans_metrics=metrics,
+        rules=rules,
+        output_dir=str(output)
+    )
+    print(summary.to_string(index=False))
+    print(f"\nCompleted. Results are in: {output.resolve()}")
+    
 if __name__ == "__main__":
     main()
