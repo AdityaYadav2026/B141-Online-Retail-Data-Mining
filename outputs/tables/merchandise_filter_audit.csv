@@ -1,0 +1,2 @@
+input_sales_lines,merchandise_sales_lines,excluded_non_merchandise_lines,exclusion_pattern
+524110,521425,2685,\b(?:postage|dotcom|manual|carriage|bank charges?|discount|amazon fee|adjustment|check|fee|samples?)\b

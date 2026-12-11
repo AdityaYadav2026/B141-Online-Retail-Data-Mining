@@ -1,0 +1,7 @@
+Measure,Value
+Input transaction rows,541909
+Rows after cleaning,536641
+Valid positive sales rows,524110
+Sales rows with CustomerID,391924
+Selected K-Means cluster count,2
+Association rules discovered,4898

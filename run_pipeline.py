@@ -1,7 +1,11 @@
 from pathlib import Path
 import argparse
 from src.data_loading import load_retail_data
-
+from src.preprocessing import prepare_data
+from src.exploratory_analysis import run_eda
+from src.customer_segmentation import build_rfm
+from src.association_mining import mine_associations
+from src.evaluation import save_run_summary
 
 def main():
     parser = argparse.ArgumentParser(description="B141 Online Retail data mining pipeline")
@@ -10,10 +14,28 @@ def main():
         default="dataset/OnlineRetail.csv",
         help="Path to the OnlineRetail CSV file"
     )
-  
-    
-  
+    parser.add_argument(
+        "--output",
+        default="outputs",
+        help="Directory for generated tables and figures"
+    )
+    parser.add_argument(
+        "--support",
+        type=float,
+        default=0.01,
+        help="Minimum support for Apriori (default: 0.01)"
+    )
+    parser.add_argument(
+        "--max-items",
+        type=int,
+        default=80,
+        help="Number of most frequent products used for basket mining"
+    )
     args = parser.parse_args()
+
+    output = Path(args.output)
+    (output / "figures").mkdir(parents=True, exist_ok=True)
+    (output / "tables").mkdir(parents=True, exist_ok=True)
 
     print("[1/6] Loading dataset...")
     raw = load_retail_data(args.data)
@@ -31,7 +53,8 @@ def main():
     rfm, metrics, profiles, best_k = build_rfm(
         prepared["customer_sales"], str(output)
     )
-
+    print(f"Selected k={best_k} based on the highest tested silhouette score.")
+    print(profiles.to_string(index=False))
 
     print("[5/6] Apriori association mining...")
     basket, itemsets, rules = mine_associations(
@@ -42,7 +65,7 @@ def main():
         max_items=args.max_items
     )
     print(f"Frequent itemsets: {len(itemsets):,}; association rules: {len(rules):,}")
-    
+
     print("[6/6] Saving pipeline summary...")
     summary = save_run_summary(
         raw_rows=len(raw),
@@ -56,6 +79,6 @@ def main():
     )
     print(summary.to_string(index=False))
     print(f"\nCompleted. Results are in: {output.resolve()}")
-    
+
 if __name__ == "__main__":
     main()

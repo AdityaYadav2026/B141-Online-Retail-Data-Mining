@@ -1,0 +1,14 @@
+Measure,Value
+Original rows,541909
+Rows with invalid/missing required fields removed,0
+Exact duplicate rows removed,5268
+Rows after cleaning,536641
+Missing CustomerID after cleaning,135037
+Missing Description after cleaning,1454
+Cancellation invoice rows,9251
+Negative quantity rows,10587
+Zero or negative unit-price rows,2512
+Positive sales rows before cancellation matching,524878
+Matched reversed positive sales rows excluded,768
+Valid positive sales rows after cancellation matching,524110
+Valid sales rows with CustomerID,391924
